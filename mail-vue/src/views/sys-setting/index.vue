@@ -18,6 +18,16 @@
                 </div>
               </div>
               <div class="setting-item">
+                <div><span>{{ $t('regIpDailyLimit') }}</span></div>
+                <div>
+                  <el-input-number
+                    @change="changeField('regIpDailyLimit', $event)"
+                    :min="0" :max="1000" :value-on-clear="3"
+                    style="width: 120px"
+                    v-model="setting.regIpDailyLimit"/>
+              </div>
+            </div>
+              <div class="setting-item">
                 <div><span>{{ $t('loginDomain') }}</span></div>
                 <div>
                   <el-switch @change="change" :before-change="beforeChange" :active-value="1" :inactive-value="0"

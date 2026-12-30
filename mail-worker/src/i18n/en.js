@@ -10,6 +10,7 @@ const en = {
 	IncorrectPwd: 'Incorrect password',
 	addAccountDisabled: 'Add Email Address feature is disabled',
 	regDisabled: 'Sign up is disabled',
+		regIpDailyLimitReached: 'Daily sign-up limit reached for this IP. Please try again tomorrow.',
 	emptyEmail: 'Email cannot be empty',
 	emptyAccountId: 'accountId cannot be empty',
 	notEmail: 'Invalid email',

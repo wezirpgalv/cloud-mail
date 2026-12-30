@@ -10,6 +10,7 @@ const zh = {
 	IncorrectPwd: '密码输入错误',
 	addAccountDisabled: '添加邮箱功能已关闭',
 	regDisabled: '注册功能已关闭',
+		regIpDailyLimitReached: '该 IP 今日注册次数已达上限，请明天再试。',
 	emptyEmail: '邮箱不能为空',
 	emptyAccountId: 'accountId不能为空',
 	notEmail: '非法邮箱',

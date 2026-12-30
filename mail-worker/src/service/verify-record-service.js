@@ -20,9 +20,8 @@ const verifyRecordService = {
 		await orm(c).delete(verifyRecord).run();
 	},
 
-	async consumeLoginAttempt(c, limit) {
+	async consumeLoginAttempt(c, limit,  type = verifyRecordType.LOGIN) {
 		const ip = reqUtils.getIp(c);
-		const type = verifyRecordType.LOGIN;
 		const db = c.env.db;
 
 		// Reserve a free attempt atomically so concurrent requests share the same limit.
@@ -36,6 +35,14 @@ const verifyRecordService = {
 		]);
 		return updated.results.length > 0;
 	},
+	async consumeRegAttempt(c, limit) {
+		return this.consumeLoginAttempt(c, limit, verifyRecordType.REG);
+	},
+	async releaseRegAttempt(c) {
+		const ip = reqUtils.getIp(c);
+		await c.env.db.prepare('UPDATE verify_record SET count = count - 1 WHERE ip = ? AND type = ? AND count > 0').bind(ip, verifyRecordType.REG).run();
+	},
+	
 
 	async isOpenRegVerify(c, regVerifyCount) {
 

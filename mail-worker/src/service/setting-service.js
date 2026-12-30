@@ -91,6 +91,7 @@ const settingService = {
 		setting.projectLink = projectLink;
 		setting.loginVerify ??= settingConst.loginVerify.CLOSE;
 		setting.loginVerifyCount ??= 1;
+		setting.regIpDailyLimit ??= 3;
 
 		setting.emailPrefixFilter = setting.emailPrefixFilter.split(",").filter(Boolean);
 		setting.autoRefresh = Number(setting.autoRefresh) === 1 ? 1 : 2; // 1 关闭，2 开启
@@ -147,6 +148,10 @@ const settingService = {
 		const days = params.trashCleanDays;
 		if (days !== undefined && (!Number.isSafeInteger(days) || days < 0 || days > 3650)) {
 			throw new BizError(t('invalidTrashCleanDays'));
+		}
+		const regLimit = params.regIpDailyLimit;
+		if (regLimit !== undefined && (!Number.isSafeInteger(regLimit) || regLimit < 0 || regLimit > 1000)) {
+			params.regIpDailyLimit = 3;
 		}
 		const settingData = await this.query(c);
 		let resendTokens = { ...settingData.resendTokens, ...params.resendTokens };

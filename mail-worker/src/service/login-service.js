@@ -148,11 +148,18 @@ const loginService = {
 
 		const { salt, hash } = await saltHashUtils.hashPassword(password);
 
+		const regIpLimit = setting.regIpDailyLimit ?? 3;
+		if (!await verifyRecordService.consumeRegAttempt(c, regIpLimit > 0 ? regIpLimit : 2147483647)) {
+			throw new BizError(t('regIpDailyLimitReached'), 429);
+		}
+		
+
 		let consumedCode = null
 		const usingRegKey = regKey !== settingConst.regKey.CLOSE && type
 
 		if (usingRegKey && !await regKeyService.consumeCount(c, code)) {
 			if (regKey === settingConst.regKey.OPEN) {
+				await verifyRecordService.releaseRegAttempt(c);
 				throw new BizError(t('noRegKeyCount'))
 			}
 			type = null
@@ -169,6 +176,7 @@ const loginService = {
 		try {
 			userId = await userService.createUserAccount(c, { email, regKeyId, password: hash, salt, type: type || defType }, oauthRow);
 		} catch (error) {
+			await verifyRecordService.releaseRegAttempt(c);
 			if (consumedCode) {
 				await regKeyService.restoreCount(c, consumedCode)
 			}
@@ -178,8 +186,8 @@ const loginService = {
 		if (oauthRow) return { userId };
 
 		if (registerVerify === settingConst.registerVerify.COUNT && !regVerifyOpen) {
-			const row = await verifyRecordService.increaseRegCount(c);
-			return {regVerifyOpen: row.count >= regVerifyCount}
+		
+			return {regVerifyOpen: await verifyRecordService.isOpenRegVerify(c, regVerifyCount)}
 		}
 
 		return {regVerifyOpen}

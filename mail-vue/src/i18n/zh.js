@@ -190,6 +190,7 @@ const zh = {
     loginSwitch: '去登录',
     websiteSetting: '基本设置',
     websiteReg: '用户注册',
+    regIpDailyLimit: '每 IP 每日注册上限（0 为不限）',
     loginDomain: '隐藏登录域名',
     syncDelete: '同步删除',
     syncDeleteDesc: '开启后，用户删除的邮件、邮箱地址和账号会直接清除数据',

@@ -38,7 +38,7 @@ tag = "v1"
 new_sqlite_classes = ["MailHub"]
 
 [vars]
-domain = ["6n4s.eu.org", "ant.kdns.fr", "xis.indevs.in", "yen.indevs.in"]
+domain = ["6n4s.eu.org", "555.kdns.fr", "ant.kdns.fr", "xis.indevs.in", "yen.indevs.in"]
 admin = "admin@6n4s.eu.org"
 
 [build]

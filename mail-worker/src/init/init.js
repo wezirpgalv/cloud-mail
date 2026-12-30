@@ -16,7 +16,16 @@ const dbInit = {
 		await this.v3_5DB(c);
 		await this.v3_6DB(c);
 		await this.v3_7DB(c);
+		await this.v3_8DB(c);
 	},
+		// 3.8 reg ip daily limit
+		async v3_8DB(c) {
+		try {
+			await c.env.db.prepare('ALTER TABLE setting ADD COLUMN reg_ip_daily_limit INTEGER NOT NULL DEFAULT 3').run();
+		} catch (error) {
+			this.handleMigrationError(error);
+		}
+		},
 
 	// 3.7 记录邮件移入回收站的时间，并初始化文件夹、回收站清理和文件夹权限。
 	async v3_7DB(c) {

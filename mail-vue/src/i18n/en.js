@@ -190,6 +190,7 @@ const en = {
     loginSwitch: 'Sign in',
     websiteSetting: 'General',
     websiteReg: 'Sign up',
+    regIpDailyLimit: 'Sign-ups per IP per day (0 = unlimited)',
     loginDomain: 'Hide sign-in domain',
     syncDelete: 'Sync delete',
     syncDeleteDesc: 'When enabled, deleting messages from Trash, email addresses, or accounts permanently removes their data.',

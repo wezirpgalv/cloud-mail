@@ -148,7 +148,7 @@ const loginService = {
 
 		const { salt, hash } = await saltHashUtils.hashPassword(password);
 
-		const regIpLimit = setting.regIpDailyLimit ?? 3;
+		const regIpLimit = (await settingService.query(c)).regIpDailyLimit ?? 3;
 		if (!await verifyRecordService.consumeRegAttempt(c, regIpLimit > 0 ? regIpLimit : 2147483647)) {
 			throw new BizError(t('regIpDailyLimitReached'), 429);
 		}
